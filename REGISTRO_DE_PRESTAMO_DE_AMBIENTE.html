@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Préstamo de Ambientes - ACO</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .logo { text-align: center; }
+        .logo img { max-width: 100px; }
+        h2 { text-align: center; color: #1f4e79; }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #1f4e79; color: white; border: none; margin-top: 20px; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>REGISTRO DE PRÉSTAMO DE AMBIENTES</h2>
+
+    <label>Fecha</label>
+    <input type="date" id="fecha">
+
+    <label>Docente</label>
+    <input type="text" id="docente" placeholder="Nombre completo">
+
+    <label>Curso</label>
+    <input type="text" id="curso">
+
+    <label>Tema</label>
+    <input type="text" id="tema">
+
+    <label>Aula / Ambiente</label>
+    <input type="text" id="aula">
+
+    <label>Hora Inicio</label>
+    <input type="time" id="horaInicio">
+
+    <label>Hora Final</label>
+    <input type="time" id="horaFinal">
+
+    <label>DNI</label>
+    <input type="text" id="firma">
+
+    <button id="btn" onclick="enviar()">Registrar Préstamo</button>
+</div>
+
+<script>
+    // PEGA AQUÍ LA URL QUE COPIASTE EN EL PASO 2
+    const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbyHAYlMi7qTGaorfI3GVslGSxm9ZePHCwZUKGnWbmYfDp8LAcckwTQQCP_fFD-EQeIZ/exec"; 
+
+    function enviar() {
+        const btn = document.getElementById("btn");
+        const data = {
+            fecha: document.getElementById("fecha").value,
+            docente: document.getElementById("docente").value,
+            curso: document.getElementById("curso").value,
+            tema: document.getElementById("tema").value,
+            aula: document.getElementById("aula").value,
+            horaInicio: document.getElementById("horaInicio").value,
+            horaFinal: document.getElementById("horaFinal").value,
+            firma: document.getElementById("firma").value
+        };
+
+        btn.disabled = true;
+        btn.innerText = "Enviando...";
+
+        fetch(URL_SCRIPT, {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify(data)
+        }).then(() => {
+            alert("Registro guardado exitosamente en la hoja de cálculo");
+            location.reload(); // Recarga para limpiar
+        }).catch(err => {
+            alert("Error: " + err);
+            btn.disabled = false;
+        });
+    }
+</script>
+</body>
+</html>

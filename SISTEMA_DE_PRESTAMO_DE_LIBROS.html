@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Biblioteca DE PRESTAMO - I.E.T. ACO</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .logo { text-align: center; margin-bottom: 10px; }
+        .logo img { max-width: 110px; height: auto; }
+        h2 { text-align: center; color: #1f4e79; border-bottom: 2px solid #1f4e79; padding-bottom: 10px; margin-top: 0; }
+        label { font-weight: bold; display: block; margin-top: 15px; color: #1f4e79; font-size: 14px; }
+        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: #1f4e79; color: white; border: none; margin-top: 25px; cursor: pointer; border-radius: 6px; font-size: 16px; font-weight: bold; }
+        button:hover { background: #163a5c; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .full { grid-column: span 2; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+   
+    <h2>REGISTRO DE BIBLIOTECA DE PRESTAMOS ESTUDINATES Y MAESTROS - SAN ISIDRO DE ACO </h2>
+
+    <div class="grid">
+        <div class="full">
+            <label>Nombres y Apellidos</label>
+            <input type="text" id="nombres" placeholder="Nombre completo del estudiante">
+        </div>
+
+        <div class="full">
+            <label>DNI</label>
+            <input type="text" id="dni">
+        </div>
+
+        <div>
+            <label>Grado</label>
+            <input type="text" id="grado">
+        </div>
+
+        <div>
+            <label>Sección</label>
+            <input type="text" id="seccion">
+        </div>
+
+        <div class="full">
+            <label>Cantidad de Libros</label>
+            <input type="number" id="cantidad" value="1">
+        </div>
+
+        <div class="full">
+            <label>Descripción del Libro</label>
+            <input type="text" id="libro" placeholder="Título o código del libro">
+        </div>
+
+        <div>
+            <label>Fecha Préstamo</label>
+            <input type="date" id="fechaPresto">
+        </div>
+
+        <div>
+            <label>Fecha Devolución</label>
+            <input type="date" id="fechaDevolvio">
+        </div>
+    </div>
+
+    <button id="btnRegistrar" onclick="guardar()">Registrar en Biblioteca</button>
+</div>
+
+<script>
+    const URL = "https://script.google.com/macros/s/AKfycbwR-5L6RSiTruxxCiZwe8IAQOpOj91WlOo5ETOsI286_qi0YsKCqZDzw7LZeZ_mY0zfxA/exec";
+
+    function guardar() {
+        const btn = document.getElementById("btnRegistrar");
+        
+        const data = {
+            nombres: document.getElementById("nombres").value,
+            dni: document.getElementById("dni").value,
+            grado: document.getElementById("grado").value,
+            seccion: document.getElementById("seccion").value,
+            cantidad: document.getElementById("cantidad").value,
+            libro: document.getElementById("libro").value,
+            fechaPresto: document.getElementById("fechaPresto").value,
+            fechaDevolvio: document.getElementById("fechaDevolvio").value
+        };
+
+        if(!data.nombres || !data.libro) {
+            alert("Por favor, ingrese el nombre del alumno y el libro.");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "Guardando registro...";
+
+        fetch(URL, {
+            method: "POST",
+            mode: "no-cors", 
+            cache: "no-cache",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+        .then(() => {
+            alert("¡Registro guardado exitosamente!");
+            // Limpiar formulario
+            document.querySelectorAll('input').forEach(input => input.value = "");
+            document.getElementById("cantidad").value = "1";
+        })
+        .catch(error => {
+            alert("Error de conexión: " + error);
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerText = "Registrar en Biblioteca";
+        });
+    }
+</script>
+
+</body>

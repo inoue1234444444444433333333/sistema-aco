@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Integrado - I.E.T. ACO</title>
+    <style>
+        :root {
+            --primary: #1f4e79;
+            --secondary: #163a5c;
+            --bg: #f4f6f9;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .dashboard { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; max-width: 500px; width: 90%; }
+        .logo { max-width: 120px; margin-bottom: 20px; }
+        h1 { color: var(--primary); margin-bottom: 30px; font-size: 24px; }
+        .menu-grid { display: grid; gap: 15px; }
+        .card {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+            transform: translateY(-3px);
+        }
+        .card-icon { font-size: 30px; margin-right: 15px; }
+        .footer { margin-top: 30px; font-size: 12px; color: #888; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <img src="https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/305279221_581379010446152_8340466498386692078_n.png?_nc_cat=105&ccb=1-7&_nc_sid=1d70fc&_nc_ohc=K1TdCCC2tcAQ7kNvwG46mZb&_nc_oc=AdpMzFmG4XMeiJWTwDf9tYSy5BT58vkPeEGWEDpSw2tdGT2hjAKB48lIJjcyKicjZ2w&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=ApT8O5fIrBmTtebmlzxClA&_nc_ss=7a289&oh=00_Af4JPEnGCQ_O5wSAtwr1H-_fiqMiCzRdLdNyvxPgbW-A9Q&oe=6A029071" alt="Logo ACO" class="logo">
+    <h1>SISTEMA DE GESTIÓN I.E.T. ACO</h1>
+    
+    <div class="menu-grid">
+        <a href="SOPORTE_TECNICO.html" class="card">
+            <span class="card-icon">🛠️</span> Soporte Técnico
+        </a>
+        <a href="REGISTRO_DE_PRESTAMO_DE_AMBIENTE.html" class="card">
+            <span class="card-icon">🏫</span> Préstamo de Ambientes
+        </a>
+        <a href="SISTEMA_DE_PRESTAMO_DE_LIBROS.html" class="card">
+            <span class="card-icon">📚</span> Biblioteca Escolar
+        </a>
+    </div>
+
+    <p class="footer">© 2026 I.E.T. San Isidro ACO - Alexander Salesiano Briceño Carhauncho</p>
+</div>
+
+</body>
+</html>

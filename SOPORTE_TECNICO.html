@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<title>Formulario de Soporte al Usuario de I.E.T ACO</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#1f4e79;
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:15px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+button{
+    margin-top:20px;
+    width:100%;
+    padding:12px;
+    background:#1f4e79;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#163a5c;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SOPORTE AL USUARIO DE LA I.E.T. ACO</h1>
+
+<label>Fecha</label>
+<input type="date" id="fecha">
+
+<label>Nombre del docente</label>
+<input type="text" id="docente">
+
+<label>Problema reportado</label>
+<textarea rows="4" id="problema"></textarea>
+
+<label>Estado</label>
+<select id="estado">
+<option>Pendiente</option>
+<option>En proceso</option>
+<option>Solucionado</option>
+</select>
+
+<label>Solución aplicada</label>
+<textarea rows="4" id="solucion"></textarea>
+
+<label>DNI del usuario</label>
+<input type="text" id="firma">
+
+<label>Observaciones</label>
+<textarea rows="3" id="observaciones"></textarea>
+
+<button onclick="guardar()">Registrar Atención</button>
+
+</div>
+
+<script>
+
+const URL = "https://script.google.com/macros/s/AKfycbzNaSU2FqeolJj2xcgVC2mAjsk4Q27SKnrIVcIcYq--UODUS0FKLqYpFRJhndY0cw9P/exec";
+
+function guardar(){
+
+const data = {
+fecha: document.getElementById("fecha").value,
+docente: document.getElementById("docente").value,
+problema: document.getElementById("problema").value,
+estado: document.getElementById("estado").value,
+solucion: document.getElementById("solucion").value,
+firma: document.getElementById("firma").value,
+observaciones: document.getElementById("observaciones").value
+};
+
+fetch(URL,{
+method:"POST",
+body:JSON.stringify(data)
+})
+.then(response => response.text())
+.then(data => {
+alert("Atención registrada correctamente");
+
+document.getElementById("fecha").value = "";
+document.getElementById("docente").value = "";
+document.getElementById("problema").value = "";
+document.getElementById("estado").value = "Pendiente";
+document.getElementById("solucion").value = "";
+document.getElementById("firma").value = "";
+document.getElementById("observaciones").value = "";
+})
+.catch(error => {
+alert("Error al guardar: " + error);
+});
+
+}
+
+</script>
+
+</body>
+</html>
